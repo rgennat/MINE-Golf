@@ -1,0 +1,98 @@
+/*
+ * Placeholder look for the HTML controls. Free to restyle completely; sizes, positions and touch
+ * behaviour come from ui/layout.css.
+ *
+ * Elements: .panel (.map .clubface .scene .pad), .menu-button, .info, .readout, .face-buttons,
+ *   .aim-buttons, .card, .skip-hint, .pad-hint, .stance-button, .swing-readouts, .lock-button,
+ *   .clubs-button, .notification, .sheet-backdrop > .sheet, .bag-list, .choice, .sheet-button
+ * States: .app.is-locked, .app.is-busy, .is-held (button pressed), .is-chosen (option picked),
+ *   .notification.is-in (entrance), .notification.is-practice
+ * Icons: .icon-menu, .icon-cw, .icon-ccw, .icon-left, .icon-right, .icon-chevron-left,
+ *   .icon-chevron-right, .icon-lock
+ */
+:root {
+  --ink: #eef5ee;
+  --dim: #a3b8aa;
+  --base: #10231b;
+  --panel: #193428;
+  --raised: #274b3a;
+  --edge: #3b6650;
+  --accent: #ffd34d;
+  --danger: #e2523f;
+  --live: #4fd483;
+  color-scheme: dark;
+}
+
+body { background: var(--base); color: var(--ink); font: 500 13px/1.25 system-ui, sans-serif; }
+output, dd, .info, .card b { font-variant-numeric: tabular-nums; }
+
+.panel { background: var(--panel); border-radius: 10px; }
+.app button { color: var(--ink); background: var(--raised); border: 1px solid var(--edge); border-radius: 10px; }
+.app button.is-held, .app button:active { background: var(--accent); color: #1d1a08; }
+.app button:focus-visible, .map:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.info { font-size: 12px; color: var(--dim); }
+.info-pin { color: var(--ink); font-size: 16px; font-weight: 700; }
+.info-turn { color: #ff9d57; font-weight: 700; }
+.wind-arrow::before { content: '\2191'; font-style: normal; }
+
+.readout { text-shadow: 0 1px 2px #000a; }
+.readout b, .swing-readouts dt { font-size: 10px; font-weight: 600; color: var(--dim); }
+.readout output { font-size: 17px; font-weight: 700; }
+.readout small { font-size: 10px; color: var(--dim); }
+
+.aim-buttons button { background: #274b3acc; }
+.card { background: #0c1a14e0; border-radius: 8px; padding: 7px 9px; font-size: 12px; row-gap: 2px; }
+.card span { color: var(--dim); }
+.skip-hint, .pad-hint { font-size: 12px; color: var(--ink); text-shadow: 0 1px 3px #000; }
+
+.stance-button b { font-size: 10px; font-weight: 600; color: var(--dim); }
+.stance-button span { font-weight: 700; }
+.swing-readouts { font-size: 12px; text-shadow: 0 1px 2px #000a; }
+.swing-readouts dt { align-self: center; }
+.swing-readouts dd { font-weight: 700; }
+.app .lock-button { background: var(--live); border-color: var(--live); color: #06240f; font-weight: 700; }
+.app.is-locked .lock-button { background: #6b2a22; border-color: var(--danger); color: #ffe2dc; }
+.is-busy .stance-button, .is-busy .lock-button, .is-busy .clubs-button { opacity: 0.55; }
+
+.app .clubs-button { font-size: 16px; }
+.clubs-button b { font-size: 18px; }
+.clubs-button span { color: var(--accent); }
+
+.notification strong { font-size: clamp(38px, 12vmin, 76px); line-height: 1; font-weight: 900; color: #fff; text-shadow: 0 3px 0 #0007, 0 6px 22px #000a; }
+.notification span { font-size: clamp(20px, 6vmin, 36px); font-weight: 700; color: var(--accent); text-shadow: 0 2px 8px #000c; }
+.notification small { font-size: 14px; font-weight: 600; text-shadow: 0 1px 4px #000; }
+.notification.is-practice strong { font-size: clamp(28px, 8vmin, 48px); }
+.notification.is-practice span { font-size: clamp(16px, 4.5vmin, 26px); }
+.notification.is-in > * { animation: note-in 240ms cubic-bezier(0.2, 1.2, 0.4, 1) both; }
+@keyframes note-in { from { opacity: 0; transform: scale(1.35); } }
+@media (prefers-reduced-motion: reduce) { .notification.is-in > * { animation: none; } }
+
+.sheet-backdrop { background: #06100bb8; }
+.sheet { background: var(--panel); border-radius: 14px; }
+.sheet h2 { font-size: 17px; }
+.bag-list span { color: var(--dim); }
+.bag-list em { font-style: normal; font-size: 11px; color: var(--accent); }
+.app .is-chosen { border: 2px solid var(--accent); }
+.is-map-open .map { box-shadow: 0 0 0 100vmax #06100bb8; }
+
+.face-buttons kbd { font: 600 11px/1 system-ui, sans-serif; color: var(--dim); }
+
+.icon {
+  width: 26px;
+  height: 26px;
+  display: inline-block;
+  vertical-align: middle;
+  background: currentColor;
+  -webkit-mask: var(--shape) center / contain no-repeat;
+  mask: var(--shape) center / contain no-repeat;
+}
+.icon-cw { --shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 12a8 8 0 1 1-2.6-5.9L20 8.5M20 3.5v5h-5'/%3E%3C/svg%3E"); }
+.icon-ccw { --shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12a8 8 0 1 0 2.6-5.9L4 8.5M4 3.5v5h5'/%3E%3C/svg%3E"); }
+.icon-left { --shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 12H3m7-7-7 7 7 7'/%3E%3C/svg%3E"); }
+.icon-right { --shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 12h18m-7-7 7 7-7 7'/%3E%3C/svg%3E"); }
+.icon-chevron-left { --shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m15 5-7 7 7 7'/%3E%3C/svg%3E"); }
+.icon-chevron-right { --shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 5 7 7-7 7'/%3E%3C/svg%3E"); }
+.icon-menu { --shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M4 7h16M4 12h16M4 17h16'/%3E%3C/svg%3E"); }
+.icon-lock { width: 18px; height: 18px; --shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round'%3E%3Crect x='5' y='11' width='14' height='9' rx='2' fill='%23000'/%3E%3Cpath d='M8 11V7a4 4 0 0 1 7.7-1.5'/%3E%3C/svg%3E"); }
+.is-locked .icon-lock { --shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round'%3E%3Crect x='5' y='11' width='14' height='9' rx='2' fill='%23000'/%3E%3Cpath d='M8 11V7a4 4 0 0 1 8 0v4'/%3E%3C/svg%3E"); }
