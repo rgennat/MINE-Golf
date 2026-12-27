@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content" />
+    <meta name="theme-color" content="#10231b" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link rel="icon" href="data:," />
+    <title>MINE Golf</title>
+  </head>
+  <body>
+    <main id="app" class="app">
+      <section class="map panel" data-ref="map" role="button" tabindex="0" aria-label="Hole map, tap to expand">
+        <canvas data-ref="mapCanvas"></canvas>
+      </section>
+      <button class="menu-button" data-ref="menuButton" aria-label="Menu"><span class="icon icon-menu"></span></button>
+
+      <div class="info" aria-live="off">
+        <span class="info-pin" data-ref="pin"></span>
+        <span class="info-wind"><i class="wind-arrow" data-ref="windArrow"></i><span data-ref="wind"></span></span>
+        <span data-ref="lie"></span>
+        <span data-ref="stroke"></span>
+        <span class="info-turn" data-ref="turn"></span>
+      </div>
+
+      <section class="clubface panel">
+        <canvas data-ref="clubfaceCanvas"></canvas>
+        <div class="readout readout-angle"><b>Angle</b><output data-ref="angle"></output><small data-ref="angleUnit"></small></div>
+        <div class="readout readout-spin"><b>Spin</b><output data-ref="spin"></output><small>k rpm</small></div>
+      </section>
+
+      <div class="face-buttons">
+        <button data-face="clockwise" aria-label="Rotate clubface clockwise"><span class="icon icon-cw"></span><kbd>E</kbd></button>
+        <button data-face="counterclockwise" aria-label="Rotate clubface counterclockwise"><span class="icon icon-ccw"></span><kbd>Q</kbd></button>
+        <button data-face="left" aria-label="Move clubface left"><span class="icon icon-left"></span><kbd>A</kbd></button>
+        <button data-face="right" aria-label="Move clubface right"><span class="icon icon-right"></span><kbd>D</kbd></button>
+      </div>
+
+      <section class="scene panel" data-ref="scene">
+        <canvas data-ref="sceneCanvas"></canvas>
+        <div class="card" data-ref="card" hidden></div>
+        <p class="skip-hint" data-ref="skipHint" hidden>Tap to skip</p>
+        <div class="aim-buttons">
+          <button data-aim="-1" aria-label="Aim left"><span class="icon icon-chevron-left"></span></button>
+          <button data-aim="1" aria-label="Aim right"><span class="icon icon-chevron-right"></span></button>
+        </div>
+      </section>
+
+      <section class="pad panel" data-ref="pad">
+        <canvas data-ref="padCanvas"></canvas>
+        <p class="pad-hint" data-ref="hint"></p>
+        <button class="stance-button" data-ref="stanceButton"><b>Stance</b><span data-ref="stance"></span></button>
+        <dl class="swing-readouts">
+          <dt>Launch angle</dt><dd data-ref="launch"></dd>
+          <dt>Path</dt><dd data-ref="path"></dd>
+          <dt>Backspin</dt><dd data-ref="backspin"></dd>
+        </dl>
+        <button class="lock-button" data-ref="lockButton"><span class="icon icon-lock"></span><span data-ref="lockLabel"></span></button>
+      </section>
+
+      <button class="clubs-button" data-ref="clubsButton"><b>Clubs</b><span data-ref="clubName"></span></button>
+
+      <div class="notification" data-ref="notification" role="status" hidden>
+        <small data-ref="noteTag"></small><strong data-ref="noteHeadline"></strong><span data-ref="noteDetail"></span>
+      </div>
+
+      <div class="sheet-backdrop" data-ref="bag" hidden>
+        <div class="sheet"><h2>Clubs</h2><div class="bag-list" data-ref="bagList"></div></div>
+      </div>
+      <div class="sheet-backdrop" data-ref="menu" hidden>
+        <div class="sheet">
+          <h2>Practice</h2>
+          <div class="choice" data-ref="venueChoice"></div>
+          <button class="sheet-button" data-ref="nextStart">Move ball to next spot</button>
+          <h2>Golfer</h2>
+          <div class="choice" data-ref="handChoice">
+            <button data-hand="right">Right-handed</button><button data-hand="left">Left-handed</button>
+          </div>
+        </div>
+      </div>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
