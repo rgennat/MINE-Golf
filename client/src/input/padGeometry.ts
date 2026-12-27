@@ -26,11 +26,12 @@ export function layoutPad(width: number, height: number, leftHanded: boolean, ri
   const room = height - POWER_BAR_PX - GROUND_PX;
   const fitted = Math.min(room / (1.06 + BALL_RADIUS + BALL_SIZE), (width / 2 - 8) / BALL_RADIUS);
   const radius = Math.max(36, fitted * Math.min(ringScale, 1));
+  const spare = room - radius * (1.06 + BALL_RADIUS + BALL_SIZE);
   return {
     width,
     height,
     centerX: width / 2,
-    centerY: height - GROUND_PX - radius * (BALL_RADIUS + BALL_SIZE),
+    centerY: height - GROUND_PX - radius * (BALL_RADIUS + BALL_SIZE) - spare * 0.4,
     ringRadius: radius,
     ballRadius: BALL_RADIUS,
     ballSize: BALL_SIZE,

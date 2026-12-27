@@ -6,10 +6,10 @@ const RAD = Math.PI / 180;
 /** Top-down clubface and ball, drawn to the same scale so the picture matches what will be struck. */
 export function drawClubface(canvas: HTMLCanvasElement, view: ClubfaceView): void {
   const { ctx, width, height } = begin2d(canvas);
-  const scale = Math.min(width / 125, height / 135);
+  const scale = Math.min(width / 130, height / 165);
   const ballR = view.ballRadiusMm * scale;
   const cx = width / 2;
-  const ballY = height * 0.6;
+  const ballY = height * 0.52;
 
   ctx.save();
   ctx.translate(cx, ballY);

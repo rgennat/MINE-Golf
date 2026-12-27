@@ -49,7 +49,7 @@ export interface SwingReadouts {
 const STANCES: StanceId[] = ['back', 'middle', 'forward'];
 const PLAYER = { id: 'you', name: 'You', color: '#ff7a1a' };
 const EFFECT_LIFE_MS = 1500;
-const FOLLOW_THROUGH_DEG = -215;
+const FOLLOW_THROUGH_DEG = -165;
 const FINISH_HOLD_MS = 1300;
 
 export class Game {

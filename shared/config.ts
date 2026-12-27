@@ -96,7 +96,7 @@ export const CONFIG = {
     /** Wobble amplitude as a share of the club's sway size. */
     wobbleShare: 0.3,
     /** Seconds for one cycle of the main drift and wobble waves. */
-    driftPeriodS: 7,
+    driftPeriodS: 8,
     wobblePeriodS: 1.5,
     phase: {
       address: { drift: 1, wobble: 1 },
@@ -111,8 +111,8 @@ export const CONFIG = {
     nudgeMm: 0.8,
     nudgeDeg: 0.3,
     holdDelayS: 0.16,
-    holdMmPerS: 16,
-    holdDegPerS: 6,
+    holdMmPerS: 20,
+    holdDegPerS: 7,
     downswingRate: 0.4,
     maxOffsetMm: 95,
     maxFaceDeg: 25,
@@ -179,7 +179,7 @@ export const CONFIG = {
     goodMm: 10,
     shankMm: 22,
     /** Clubhead height error at impact. Low is fat and high is thin. */
-    perfectHeightMm: 4,
+    perfectHeightMm: 2.5,
     goodHeightMm: 10,
     /** The leading edge has passed the ball's middle, so the ball is struck near the top. */
     toppedHeightMm: 22,

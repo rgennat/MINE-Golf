@@ -18,11 +18,14 @@ interface HeldButton { since: number }
 const STEP_S = 1 / 240;
 const HISTORY_S = 0.6;
 const MAX_CATCH_UP_S = 5;
-/** Relative frequencies and weights of the waves summed for each motion. They never line up, so it never loops. */
+/**
+ * Relative frequencies and sizes of the waves summed for each motion. The main wave swings by exactly the
+ * club's sway size; the others keep it unpredictable. Their rates never line up, so the pattern never loops.
+ */
 const WAVES = [
-  { rate: 1, weight: 0.55 },
-  { rate: 1.618, weight: 0.3 },
-  { rate: 2.513, weight: 0.15 },
+  { rate: 1, weight: 1 },
+  { rate: 1.618, weight: 0.45 },
+  { rate: 2.513, weight: 0.2 },
 ];
 
 /**

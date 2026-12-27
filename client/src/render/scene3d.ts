@@ -12,6 +12,10 @@ const GOLFER_HIDE_POINTS = 90;
 
 type Terrain = GameView['terrain'];
 
+/** After a whiff there is no ball to follow, so the camera stays put. */
+const isFollowing = (view: GameView) =>
+  (view.phase === 'flight' || view.phase === 'settled') && view.tracer.length > 0;
+
 export class Scene3D {
   private readonly renderer: THREE.WebGLRenderer;
   private readonly scene = new THREE.Scene();
@@ -89,20 +93,20 @@ export class Scene3D {
     const { position: ball } = view.activeBall;
     const { golfer, putting, terrain } = view;
     const forward = new THREE.Vector3(Math.sin(view.aimDeg * RAD), 0, -Math.cos(view.aimDeg * RAD));
-    const following = view.phase === 'flight' || view.phase === 'settled';
+    const following = isFollowing(view);
     this.follow = following ? Math.min(1, this.follow + dt / 1.1) : 0;
     const f = this.follow * this.follow * (3 - 2 * this.follow);
 
     const home = new THREE.Vector3().copy(golfer.ballPosition as THREE.Vector3);
     const target = new THREE.Vector3().copy(ball as THREE.Vector3);
-    const back = putting ? 2.7 : 4.3;
+    const back = putting ? 3.4 : 5;
     const from = home.clone().addScaledVector(forward, -back).add(new THREE.Vector3(0, putting ? 1.45 : 1.75, 0));
     const chase = target.clone().addScaledVector(forward, putting ? -2.2 : -11).add(new THREE.Vector3(0, putting ? 1.3 : 3.4, 0));
     this.camera.position.lerpVectors(from, chase, f);
     const floor = terrain.height(this.camera.position.x, this.camera.position.z) + 0.4;
     this.camera.position.y = Math.max(this.camera.position.y, floor);
 
-    const ahead = home.clone().addScaledVector(forward, putting ? 1.8 : 9).add(new THREE.Vector3(0, putting ? 0.2 : 1.2, 0));
+    const ahead = home.clone().addScaledVector(forward, putting ? 1.8 : 9).add(new THREE.Vector3(0, putting ? -0.15 : 0.1, 0));
     this.look.lerpVectors(ahead, target, following ? Math.min(1, f * 1.6) : 0);
     this.camera.lookAt(this.look);
   }
@@ -212,7 +216,12 @@ function pin(terrain: Terrain): THREE.Group {
   group.add(pole, cloth, cup, rim);
   group.position.set(x, terrain.height(x, z), z);
   // Visible from the tee.
-  if (terrain.id === 'range') cloth.scale.setScalar(4);
+  if (terrain.id === 'range') {
+    cloth.scale.setScalar(6);
+    cloth.position.set(1.5, 6.4, 0);
+    pole.scale.set(5, 3.5, 5);
+    pole.position.y *= 3.5;
+  }
   return group;
 }
 
@@ -233,7 +242,7 @@ function yardages(terrain: Terrain): THREE.Object3D[] {
     const sign = new THREE.Sprite(new THREE.SpriteMaterial({ map }));
     const size = 1.6 + yards * 0.022;
     sign.scale.set(size * 2, size, 1);
-    const x = (yards % 100 === 0 ? 24 : -24) * YARD;
+    const x = (yards % 100 === 0 ? 1 : -1) * (15 + yards * 0.07) * YARD;
     sign.position.set(x, terrain.height(x, -yards * YARD) + size * 0.5 + 0.3, -yards * YARD);
     return sign;
   });
@@ -326,7 +335,7 @@ class Golfer {
   pose(view: GameView): void {
     const { golfer } = view;
     // Once the camera is off following the ball, the golfer would only get in the way.
-    const following = view.phase === 'flight' || view.phase === 'settled';
+    const following = isFollowing(view);
     this.group.visible = !following || view.tracer.length < GOLFER_HIDE_POINTS;
     this.group.position.copy(golfer.ballPosition as THREE.Vector3);
     this.group.position.y = view.terrain.height(golfer.ballPosition.x, golfer.ballPosition.z);

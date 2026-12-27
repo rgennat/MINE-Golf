@@ -31,7 +31,7 @@ const speedShare = (impact: Partial<ImpactValues>) => hit(impact).launch!.ballSp
 describe('contact', () => {
   it('Perfect: within 4 mm and near-ideal height, full speed and spin', () => {
     for (const offsetMm of [0, 4, -4]) {
-      const shot = hit({ offsetMm, heightMm: 3 });
+      const shot = hit({ offsetMm, heightMm: 2 });
       expect(shot.contact).toBe('Perfect');
       expect(shot.launch).toMatchObject({ ballSpeed: full.ballSpeed, spinRpm: full.spinRpm });
     }

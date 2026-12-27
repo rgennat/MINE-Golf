@@ -72,7 +72,7 @@ export class Hud {
   private hint(): string {
     const { game } = this;
     if (!game.canAdjust || game.readouts) return '';
-    return `Drag the hands ${game.leftHanded ? 'counterclockwise' : 'clockwise'} around the ring, then swing back through`;
+    return game.leftHanded ? 'Drag the hands around the ring, right side first' : 'Drag the hands around the ring, left side first';
   }
 
   private updateNotification(): void {
@@ -142,6 +142,7 @@ export class Hud {
       ref('bag').hidden = false;
     });
     ref('menuButton').addEventListener('click', () => {
+      ref('nextStart').hidden = game.terrain.starts.length < 2;
       this.markChoices();
       ref('menu').hidden = false;
     });
